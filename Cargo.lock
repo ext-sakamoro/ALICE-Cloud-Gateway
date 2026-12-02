@@ -145,8 +145,8 @@ source = "git+https://github.com/ext-sakamoro/ALICE-DetMath?branch=main#e247189b
 
 [[package]]
 name = "alice-identity"
-version = "4.0.0"
-source = "git+https://github.com/ext-sakamoro/ALICE-Identity?branch=main#1c0df5124d6a9fab9c850a79ecc82a2a51b8cc83"
+version = "5.0.0"
+source = "git+https://github.com/ext-sakamoro/ALICE-Identity?branch=main#a376866afb4829decbd53de2f63546b7591aa560"
 dependencies = [
  "alice-crypto",
  "alice-sign",
@@ -159,8 +159,8 @@ source = "git+https://github.com/ext-sakamoro/ALICE-Serial?branch=main#38f306c2a
 
 [[package]]
 name = "alice-sign"
-version = "0.2.0"
-source = "git+https://github.com/ext-sakamoro/ALICE-Sign?branch=main#bb9637e2172c71d99616f61b4034ee9dc43af562"
+version = "0.3.1"
+source = "git+https://github.com/ext-sakamoro/ALICE-Sign?branch=main#2de677c698e38f66cbc0912604d1ed8df40ad1a9"
 dependencies = [
  "ed25519-dalek",
  "sha2 0.11.3",
@@ -168,8 +168,8 @@ dependencies = [
 
 [[package]]
 name = "alice-sync"
-version = "0.9.0"
-source = "git+https://github.com/ext-sakamoro/ALICE-Sync?branch=main#22f9374c8ef5829a3dd0dc3df487172d43540948"
+version = "0.10.0"
+source = "git+https://github.com/ext-sakamoro/ALICE-Sync?branch=main#712a99d4b14557e0690634e9728b6226115580c9"
 dependencies = [
  "alice-identity",
  "alice-sign",

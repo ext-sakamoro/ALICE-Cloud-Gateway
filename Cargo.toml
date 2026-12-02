@@ -12,7 +12,7 @@ publish = false
 # ALICE Ecosystem
 alice-db = { version = "0.7", git = "https://github.com/ext-sakamoro/ALICE-DB", branch = "main", features = ["sdf"] }
 alice-cache = { version = "0.2.0", git = "https://github.com/ext-sakamoro/ALICE-Cache", branch = "main" }
-alice-sync = { version = "0.9", git = "https://github.com/ext-sakamoro/ALICE-Sync", branch = "main", features = ["cloud"] }
+alice-sync = { version = "0.10", git = "https://github.com/ext-sakamoro/ALICE-Sync", branch = "main", features = ["cloud"] }
 alice-cdn = { version = "0.2.0", git = "https://github.com/ext-sakamoro/ALICE-CDN", branch = "main", features = ["sdf"] }
 alice-crypto = { version = "0.7.0", git = "https://github.com/ext-sakamoro/ALICE-Crypto", branch = "main", default-features = false, features = ["std"] }
 alice-analytics = { version = "0.7.0", git = "https://github.com/ext-sakamoro/ALICE-Analytics", branch = "main", default-features = false, features = ["std"] }
