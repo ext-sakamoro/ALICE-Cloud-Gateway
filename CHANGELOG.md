@@ -8,6 +8,7 @@ All notable changes to ALICE-Cloud-Gateway will be documented in this file.
 - 依存: alice-sync を 0.10 に上げる (alice-sign 0.3 / alice-identity 5.0 の版、この crate の公開 API に alice-sync の型は出ないので版は同じ) lock は sync / sign / identity と sha2 0.11.3 (0.11.2 は取り下げ済み) だけを動かし、他の git 依存は元の commit のまま
 
 ### Security
+- serde / serde_core / serde_derive を 1.0.229 から 1.0.230 へ (1.0.229 が取り下げられた、Cargo.lock、他の依存は動かしていない)
 - CI (security-audit): commit した `Cargo.lock` を検査する (以前は隣の repo を `.github/alice-siblings` の commit で取り寄せて毎回解決し直していた、取り寄せの action と固定の file は削除) `deny.toml` の `allow-git` に git で引く ALICE の repo を足した bincode が依存から消えた (alice-sync 0.8 / alice-db 0.6) ので RUSTSEC-2025-0141 の保留と ignore を除いた 共有の `advisory_hold_guard` と `sibling_coverage_guard` (試験も) を ALICE-Law cb12150 の計画の版にした: 保留が 0 件の時は ignore の一覧が空であることを確かめて通り、git で引く依存も sibling として数える (この crate では 7 件)
 - CI: 共有の `advisory_hold_guard` (試験も) と `.github/actions/alice-siblings` を新しい版にした `deny.toml` は `unused-ignored-advisory = "deny"`
 - CI: `security-audit.yml` を追加 `.github/alice-siblings` に固定した実物の sibling (Analytics / Cache / CDN / Crypto / DB / Streaming-Protocol / Sync / Zip) と毎回新しい解決で `cargo audit` と `cargo deny --all-features check all` を走らせ、解決と deny の graph がこの crate と path の sibling を全て含むこと (0 件は失敗) を検査する 週次は土曜 03:17 UTC
