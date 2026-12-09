@@ -8,6 +8,7 @@ All notable changes to ALICE-Cloud-Gateway will be documented in this file.
 - 依存: alice-sync を 0.10 に上げる (alice-sign 0.3 / alice-identity 5.0 の版、この crate の公開 API に alice-sync の型は出ないので版は同じ) lock は sync / sign / identity と sha2 0.11.3 (0.11.2 は取り下げ済み) だけを動かし、他の git 依存は元の commit のまま
 
 ### Security
+- 共有の `scripts/advisory_hold_guard.py` と試験を ALICE-Law 616619e の版にした 保留に `lock` (root 以外の追跡している Cargo.lock) を書くとその lock で版・依存元・他の版を照合し、`.cargo/audit.toml` に同じ lock と同じ日付を名指しする行を求める この repo の保留は変わらない (0 件) `.github/shared-files-pin` も 616619e へ
 - serde / serde_core / serde_derive を 1.0.229 から 1.0.230 へ (1.0.229 が取り下げられた、Cargo.lock、他の依存は動かしていない)
 - CI (security-audit): commit した `Cargo.lock` を検査する (以前は隣の repo を `.github/alice-siblings` の commit で取り寄せて毎回解決し直していた、取り寄せの action と固定の file は削除) `deny.toml` の `allow-git` に git で引く ALICE の repo を足した bincode が依存から消えた (alice-sync 0.8 / alice-db 0.6) ので RUSTSEC-2025-0141 の保留と ignore を除いた 共有の `advisory_hold_guard` と `sibling_coverage_guard` (試験も) を ALICE-Law cb12150 の計画の版にした: 保留が 0 件の時は ignore の一覧が空であることを確かめて通り、git で引く依存も sibling として数える (この crate では 7 件)
 - CI: 共有の `advisory_hold_guard` (試験も) と `.github/actions/alice-siblings` を新しい版にした `deny.toml` は `unused-ignored-advisory = "deny"`
